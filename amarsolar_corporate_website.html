@@ -1,0 +1,1454 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AmarSolar | Turnkey Rooftop Solar &amp; Net-Metering Solutions in Bangladesh</title>
+    <meta name="description" content="Engineering-led turnkey rooftop solar &amp; SREDA 2025 bi-directional net-metering solutions for SMEs, clinics, institutions, and urban homes in Rajshahi &amp; Dhaka." />
+
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        solarNavy: '#0B2545',
+                        solarNavyLight: '#133661',
+                        solarEmerald: '#059669',
+                        solarAmber: '#F59E0B',
+                    },
+                }
+            }
+        }
+    </script>
+
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* Custom Range Slider Styling for ROI Calculator */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: transparent;
+            cursor: pointer;
+        }
+        input[type="range"]::-webkit-slider-runnable-track {
+            height: 0.5rem;
+            border-radius: 9999px;
+            background: #e2e8f0;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            margin-top: -6px;
+            background-color: #059669;
+            height: 1.25rem;
+            width: 1.25rem;
+            border-radius: 9999px;
+            border: 3px solid #ffffff;
+            box-shadow: 0 2px 6px rgba(11, 37, 69, 0.25);
+            transition: transform 0.15s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.12);
+        }
+
+        /* Subtle Pulse Animation for Live IoT Telemetry */
+        @keyframes pulse-ring {
+            0% { transform: scale(0.8); opacity: 0.8; }
+            80%, 100% { transform: scale(2.2); opacity: 0; }
+        }
+        .live-dot::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 9999px;
+            background-color: #10B981;
+            animation: pulse-ring 1.8s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+        }
+
+        /* Subtle Hero Background Pattern */
+        .hero-grid {
+            background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+    </style>
+</head>
+<body class="bg-white text-slate-800 font-sans antialiased overflow-x-hidden selection:bg-emerald-100 selection:text-emerald-900">
+
+    <!-- ==================== 1. STICKY NAVIGATION BAR ==================== -->
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200/80 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <!-- Brand Logo -->
+                <a href="#top" class="flex items-center gap-2.5 group">
+                    <div class="w-10 h-10 rounded-xl bg-solarNavy flex items-center justify-center shadow-sm group-hover:bg-solarNavyLight transition">
+                        <!-- Custom Inline SVG Sun + Solar Grid Icon -->
+                        <svg class="w-6 h-6 text-solarAmber" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="8" r="3.5" fill="#F59E0B" stroke="#F59E0B" />
+                            <path d="M12 2v1.5M5.6 5.6l1.1 1.1M18.4 5.6l-1.1 1.1" stroke="#F59E0B" />
+                            <path d="M3 16l2.5-4h13l2.5 4H3z" stroke="#10B981" fill="#10B981" fill-opacity="0.18" />
+                            <path d="M8 12l-1 4M12 12v4M16 12l1 4M5 20h14" stroke="#10B981" />
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-display font-extrabold text-xl tracking-tight text-solarNavy">Amar<span class="text-solarEmerald">Solar</span></span>
+                        <span class="block text-[10px] font-semibold uppercase tracking-widest text-slate-500 -mt-1">Net-Metering EPC</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-600">
+                    <a href="#why-now" class="hover:text-solarNavy transition">Solutions</a>
+                    <a href="#roi-calculator" class="hover:text-solarNavy transition">ROI Calculator</a>
+                    <a href="#pricing" class="hover:text-solarNavy transition">Pricing</a>
+                    <a href="#process" class="hover:text-solarNavy transition">45-Day Process</a>
+                    <a href="#iot-monitor" class="hover:text-solarNavy transition">IoT Monitor</a>
+                    <a href="#green-finance" class="hover:text-solarNavy transition">Green Finance</a>
+                    <a href="#contact" class="hover:text-solarNavy transition">Contact</a>
+                </nav>
+
+                <!-- Desktop CTA & Mobile Menu Toggle -->
+                <div class="flex items-center gap-3">
+                    <a href="#contact" class="hidden sm:inline-flex items-center gap-2 bg-solarEmerald hover:bg-emerald-700 text-white text-sm font-semibold px-5 py-2.5 rounded-xl shadow-sm shadow-emerald-600/20 transition">
+                        <i data-lucide="calendar-check" class="w-4 h-4"></i>
+                        Book Free Roof Audit
+                    </a>
+                    <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" class="lg:hidden p-2.5 rounded-xl text-slate-700 hover:bg-slate-100 transition">
+                        <i data-lucide="menu" id="menu-icon-open" class="w-6 h-6"></i>
+                        <i data-lucide="x" id="menu-icon-close" class="w-6 h-6 hidden"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Drawer -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-100 shadow-lg">
+            <div class="px-4 pt-3 pb-5 space-y-1.5">
+                <a href="#why-now" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-50">Solutions &amp; Policy Catalysts</a>
+                <a href="#roi-calculator" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-50">Net-Metering ROI Calculator</a>
+                <a href="#pricing" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-50">Packages &amp; Pricing</a>
+                <a href="#process" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-50">45-Day Turnkey Process</a>
+                <a href="#iot-monitor" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-50">Live IoT Monitor</a>
+                <a href="#green-finance" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-50">Green Finance Concierge</a>
+                <a href="#contact" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-50">Contact &amp; Offices</a>
+                <div class="pt-2">
+                    <a href="#contact" class="mobile-nav-link flex items-center justify-center gap-2 w-full bg-solarEmerald text-white text-sm font-semibold px-4 py-3 rounded-xl">
+                        <i data-lucide="calendar-check" class="w-4 h-4"></i>
+                        Book Free Roof Audit
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== 2. HERO SECTION ==================== -->
+    <section id="top" class="relative bg-solarNavy text-white overflow-hidden">
+        <!-- Decorative Background Elements -->
+        <div class="absolute inset-0 hero-grid opacity-80 pointer-events-none"></div>
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-solarEmerald/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-32 -left-24 w-96 h-96 bg-solarAmber/15 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-20 md:pt-20 md:pb-24">
+            <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <!-- Left Content -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-sm text-xs sm:text-sm font-medium text-emerald-300">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                        SREDA 2025 Net-Metering Compliant &bull; Rajshahi &amp; Dhaka
+                    </div>
+
+                    <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl xl:text-[3.35rem] leading-[1.15] tracking-tight text-white">
+                        Convert Your Under-Used Roof into a <span class="text-solarAmber">Cash-Earning</span> Power Source &mdash; Effortlessly.
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
+                        Engineering-led turnkey rooftop solar &amp; bi-directional net-metering for SMEs, private clinics, educational institutions, and urban homes across <strong class="text-white font-semibold">NESCO, DESCO, DPDC, BPDB, and BREB</strong>.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-3.5 pt-2">
+                        <a href="#roi-calculator" class="inline-flex items-center justify-center gap-2 bg-solarAmber hover:bg-amber-400 text-solarNavy font-bold text-sm sm:text-base px-6 py-3.5 rounded-xl shadow-lg shadow-amber-500/20 transition">
+                            <i data-lucide="calculator" class="w-5 h-5"></i>
+                            Calculate Your Savings
+                        </a>
+                        <a href="#contact" class="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-sm sm:text-base px-6 py-3.5 rounded-xl backdrop-blur-sm transition">
+                            <i data-lucide="clipboard-check" class="w-5 h-5 text-emerald-400"></i>
+                            Book Free Site Audit
+                        </a>
+                    </div>
+
+                    <!-- Utility Coverage Strip -->
+                    <div class="pt-4 flex flex-wrap items-center gap-2 text-xs text-slate-400">
+                        <span class="uppercase tracking-wider font-semibold text-slate-300 mr-1">Utility Liaison Ready:</span>
+                        <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-slate-200">NESCO</span>
+                        <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-slate-200">DESCO</span>
+                        <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-slate-200">DPDC</span>
+                        <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-slate-200">BPDB</span>
+                        <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-slate-200">BREB</span>
+                    </div>
+                </div>
+
+                <!-- Right Hero Engineering Card -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-6 shadow-2xl">
+                        <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-5">
+                            <div>
+                                <p class="text-xs uppercase tracking-wider text-emerald-300 font-semibold">Worked Commercial Benchmark</p>
+                                <h2 class="font-display font-bold text-lg text-white mt-0.5">25 kW SME Net-Metered Plant</h2>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-xs font-bold">PVsyst Verified</span>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3.5 mb-5">
+                            <div class="bg-slate-900/50 rounded-xl p-3.5 border border-white/10">
+                                <p class="text-xs text-slate-400">Annual Solar Yield</p>
+                                <p class="font-display font-bold text-xl text-white mt-1">33,750 <span class="text-xs font-normal text-slate-300">kWh</span></p>
+                            </div>
+                            <div class="bg-slate-900/50 rounded-xl p-3.5 border border-white/10">
+                                <p class="text-xs text-slate-400">Net Annual Savings</p>
+                                <p class="font-display font-bold text-xl text-emerald-400 mt-1">Tk 3.91 <span class="text-xs font-normal text-slate-300">Lakh/yr</span></p>
+                            </div>
+                            <div class="bg-slate-900/50 rounded-xl p-3.5 border border-white/10">
+                                <p class="text-xs text-slate-400">Simple Payback</p>
+                                <p class="font-display font-bold text-xl text-solarAmber mt-1">4.60 <span class="text-xs font-normal text-slate-300">Years</span></p>
+                            </div>
+                            <div class="bg-slate-900/50 rounded-xl p-3.5 border border-white/10">
+                                <p class="text-xs text-slate-400">20-Yr Net Savings</p>
+                                <p class="font-display font-bold text-xl text-white mt-1">&gt; Tk 60 <span class="text-xs font-normal text-slate-300">Lakh</span></p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between text-xs text-slate-300 bg-emerald-500/10 border border-emerald-400/20 rounded-xl px-4 py-3">
+                            <span class="flex items-center gap-2">
+                                <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                                Includes SREDA M1/M3 Metering, IoT &amp; Warranty
+                            </span>
+                            <a href="#roi-calculator" class="text-solarAmber font-semibold hover:underline ml-2 shrink-0">Customize &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Key Highlight Stats Bar (4 Cards) -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-14">
+                <div class="bg-white/5 border border-white/10 rounded-2xl p-5 backdrop-blur-sm">
+                    <div class="flex items-center gap-2 text-solarAmber mb-1.5">
+                        <i data-lucide="clock" class="w-5 h-5"></i>
+                        <span class="font-display font-extrabold text-2xl sm:text-3xl text-white">45-Day</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-300">Turnkey NEM Commissioning SLA</p>
+                </div>
+                <div class="bg-white/5 border border-white/10 rounded-2xl p-5 backdrop-blur-sm">
+                    <div class="flex items-center gap-2 text-emerald-400 mb-1.5">
+                        <i data-lucide="trending-up" class="w-5 h-5"></i>
+                        <span class="font-display font-extrabold text-2xl sm:text-3xl text-white">3.5&ndash;4.6 Yr</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-300">Typical Commercial Payback</p>
+                </div>
+                <div class="bg-white/5 border border-white/10 rounded-2xl p-5 backdrop-blur-sm">
+                    <div class="flex items-center gap-2 text-sky-400 mb-1.5">
+                        <i data-lucide="landmark" class="w-5 h-5"></i>
+                        <span class="font-display font-extrabold text-2xl sm:text-3xl text-white">5%&ndash;9%</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-300">Bangladesh Bank Green Finance</p>
+                </div>
+                <div class="bg-white/5 border border-white/10 rounded-2xl p-5 backdrop-blur-sm">
+                    <div class="flex items-center gap-2 text-solarAmber mb-1.5">
+                        <i data-lucide="award" class="w-5 h-5"></i>
+                        <span class="font-display font-extrabold text-2xl sm:text-3xl text-white">25-Year</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-300">Tier-1 Panel Performance Warranty</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. WHY NOW / REGULATORY & TARIFF CATALYSTS ==================== -->
+    <section id="why-now" class="py-16 md:py-24 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center mb-12">
+                <span class="inline-block text-xs font-bold uppercase tracking-widest text-solarEmerald bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full mb-3">Why Switch to Solar Now</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-solarNavy tracking-tight">
+                    Bangladesh&rsquo;s 2025&ndash;2026 Solar &amp; Net-Metering Shift
+                </h2>
+                <p class="mt-3 text-slate-600 text-base sm:text-lg">
+                    Rising retail tariffs and landmark SREDA reforms have made rooftop solar the highest-return infrastructure upgrade for commercial and urban buildings.
+                </p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Card 1 -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-md transition flex flex-col">
+                    <div class="w-12 h-12 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center mb-4">
+                        <i data-lucide="zap" class="w-6 h-6"></i>
+                    </div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-rose-600 mb-1">June 2026 BERC Order</span>
+                    <h3 class="font-display font-bold text-lg text-solarNavy mb-2">16.7% Electricity Tariff Hike</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed flex-1">
+                        Commercial rates surged up to <strong>Tk 18.43/kWh</strong>, small industry to <strong>Tk 11.45&ndash;15.27/kWh</strong>, and top residential slabs to Tk 17.35/kWh&mdash;while solar LCOE stays under Tk 5.50/kWh.
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-md transition flex flex-col">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-50 text-solarEmerald flex items-center justify-center mb-4">
+                        <i data-lucide="file-check-2" class="w-6 h-6"></i>
+                    </div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-solarEmerald mb-1">August 2025 Reform</span>
+                    <h3 class="font-display font-bold text-lg text-solarNavy mb-2">SREDA 2025 Guidelines</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed flex-1">
+                        Maximum net-metered solar capacity expanded from 70% to <strong>100% of sanctioned load</strong>, and <strong>single-phase consumers</strong> across LT, MT, HT &amp; EHT are now eligible.
+                    </p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-md transition flex flex-col">
+                    <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center mb-4">
+                        <i data-lucide="building-2" class="w-6 h-6"></i>
+                    </div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-blue-700 mb-1">Dec 2025 Power Division</span>
+                    <h3 class="font-display font-bold text-lg text-solarNavy mb-2">Mandatory Rooftop Solar</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed flex-1">
+                        Mandatory net-metered solar for new buildings <strong>&gt;1,000 sq ft</strong> and at least <strong>20% of sanctioned load</strong> for new commercial/industrial connections of 10 kW or above.
+                    </p>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-md transition flex flex-col">
+                    <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center mb-4">
+                        <i data-lucide="battery-charging" class="w-6 h-6"></i>
+                    </div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-amber-600 mb-1">Deadline: Feb 28, 2027</span>
+                    <h3 class="font-display font-bold text-lg text-solarNavy mb-2">Tk 10.50/kWh Export Incentive</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed flex-1">
+                        Fixed <strong>Tk 10.50/kWh</strong> net-metering surplus export tariff for battery-backed hybrid rooftop solar systems commissioned by February 28, 2027.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. INTERACTIVE BANGLADESH NET-METERING ROI CALCULATOR ==================== -->
+    <section id="roi-calculator" class="py-16 md:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center mb-12">
+                <span class="inline-block text-xs font-bold uppercase tracking-widest text-solarAmber bg-amber-50 border border-amber-200 px-3 py-1 rounded-full mb-3">Interactive Financial Modeler</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-solarNavy tracking-tight">
+                    Bangladesh Net-Metering ROI &amp; Savings Calculator
+                </h2>
+                <p class="mt-3 text-slate-600 text-base sm:text-lg">
+                    Calibrated to June 2026 BERC tariffs, 1,350 kWh/kWp/yr Bangladesh irradiance, 75% daytime self-consumption, and 25% grid export.
+                </p>
+            </div>
+
+            <div class="bg-slate-50 border border-slate-200 rounded-3xl p-5 sm:p-8 lg:p-10 shadow-sm">
+                <div class="grid lg:grid-cols-12 gap-8 items-start">
+                    <!-- Controls Column -->
+                    <div class="lg:col-span-5 space-y-6 bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm">
+                        <!-- Customer Segment -->
+                        <div>
+                            <label for="calc-segment" class="block text-sm font-bold text-solarNavy mb-2">1. Customer Segment &amp; Tariff</label>
+                            <select id="calc-segment" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-solarEmerald focus:border-solarEmerald">
+                                <option value="commercial" selected>Commercial / Clinic (Tk 14.50/kWh)</option>
+                                <option value="sme">SME Factory / Cold Storage (Tk 13.50/kWh)</option>
+                                <option value="institutional">Educational / Institutional (Tk 14.00/kWh)</option>
+                                <option value="residential">Urban Residential (Tk 13.50/kWh)</option>
+                            </select>
+                        </div>
+
+                        <!-- System Size Slider -->
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <label for="calc-size" class="text-sm font-bold text-solarNavy">2. System Capacity (kWp)</label>
+                                <span id="calc-size-display" class="font-display font-extrabold text-lg text-solarEmerald bg-emerald-50 px-3 py-0.5 rounded-lg">25 kW</span>
+                            </div>
+                            <input id="calc-size" type="range" min="3" max="100" step="1" value="25" class="w-full" />
+                            <div class="flex justify-between text-xs text-slate-400 mt-1.5 font-medium">
+                                <span>3 kW (Home)</span>
+                                <span>25 kW (SME)</span>
+                                <span>50 kW</span>
+                                <span>100 kW (Factory)</span>
+                            </div>
+                            <p class="text-xs text-slate-500 mt-2">
+                                Approx. shadow-free roof needed: <strong id="calc-roof-area" class="text-slate-700">2,500 sq ft</strong>
+                            </p>
+                        </div>
+
+                        <!-- System Mode Toggle -->
+                        <div>
+                            <span class="block text-sm font-bold text-solarNavy mb-2">3. System Architecture</span>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                <button type="button" id="mode-grid" class="calc-mode-btn flex flex-col items-start p-3.5 rounded-xl border-2 border-solarEmerald bg-emerald-50/60 text-left transition">
+                                    <span class="text-sm font-bold text-solarNavy">Grid-Tied NEM</span>
+                                    <span class="text-xs text-slate-600 mt-0.5">Export @ Tk 6.45/kWh</span>
+                                </button>
+                                <button type="button" id="mode-hybrid" class="calc-mode-btn flex flex-col items-start p-3.5 rounded-xl border-2 border-slate-200 bg-white hover:border-slate-300 text-left transition">
+                                    <span class="text-sm font-bold text-solarNavy">Hybrid + LFP Battery</span>
+                                    <span class="text-xs text-amber-600 font-semibold mt-0.5">Export @ Tk 10.50/kWh</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Assumptions Summary -->
+                        <div class="pt-3 border-t border-slate-100 text-xs text-slate-500 space-y-1">
+                            <div class="flex justify-between">
+                                <span>Specific Yield (Bangladesh Avg):</span>
+                                <span class="font-semibold text-slate-700">1,350 kWh/kWp/yr</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Self-Consumption / Export Split:</span>
+                                <span class="font-semibold text-slate-700">75% Daytime / 25% Export</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Annual AmarSolar Care AMC:</span>
+                                <span id="calc-amc-display" class="font-semibold text-slate-700">Tk 30,000 / yr</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Results & Chart Column -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <!-- 6 KPI Output Cards -->
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3.5">
+                            <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm">
+                                <p class="text-xs font-medium text-slate-500">Turnkey Investment</p>
+                                <p id="out-investment" class="font-display font-extrabold text-lg sm:text-xl text-solarNavy mt-1">Tk 18,00,000</p>
+                            </div>
+                            <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm">
+                                <p class="text-xs font-medium text-slate-500">Annual Generation</p>
+                                <p id="out-generation" class="font-display font-extrabold text-lg sm:text-xl text-solarNavy mt-1">33,750 kWh</p>
+                            </div>
+                            <div class="bg-emerald-50 rounded-2xl p-4 border border-emerald-200 shadow-sm">
+                                <p class="text-xs font-semibold text-emerald-800">Net Annual Savings</p>
+                                <p id="out-savings" class="font-display font-extrabold text-lg sm:text-xl text-solarEmerald mt-1">Tk 3,91,453</p>
+                            </div>
+                            <div class="bg-amber-50 rounded-2xl p-4 border border-amber-200 shadow-sm">
+                                <p class="text-xs font-semibold text-amber-800">Simple Payback</p>
+                                <p id="out-payback" class="font-display font-extrabold text-lg sm:text-xl text-amber-700 mt-1">4.60 Years</p>
+                            </div>
+                            <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm">
+                                <p class="text-xs font-medium text-slate-500">20-Yr Net Savings</p>
+                                <p id="out-20yr" class="font-display font-extrabold text-lg sm:text-xl text-solarNavy mt-1">Tk 60.29 Lakh</p>
+                            </div>
+                            <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm">
+                                <p class="text-xs font-medium text-slate-500">Annual CO&#8322; Avoided</p>
+                                <p id="out-co2" class="font-display font-extrabold text-lg sm:text-xl text-solarEmerald mt-1">20.93 Tonnes</p>
+                            </div>
+                        </div>
+
+                        <!-- Chart.js 10-Year Cumulative Cash Flow Chart -->
+                        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                                <h3 class="font-display font-bold text-sm sm:text-base text-solarNavy">10-Year Cumulative Net Cash Flow (BDT Lakh)</h3>
+                                <span class="text-xs text-slate-500">Breaks even when bars cross 0</span>
+                            </div>
+                            <div class="relative h-64 w-full">
+                                <canvas id="roiChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. TRANSPARENT PACKAGES & PRICING ==================== -->
+    <section id="pricing" class="py-16 md:py-24 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center mb-12">
+                <span class="inline-block text-xs font-bold uppercase tracking-widest text-solarEmerald bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full mb-3">Transparent 2026&ndash;2027 Pricing</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-solarNavy tracking-tight">
+                    Turnkey Net-Metered Solar Packages
+                </h2>
+                <p class="mt-3 text-slate-600 text-base sm:text-lg">
+                    Every package includes Tier-1 N-Type TOPCon panels, SREDA-approved inverters, cyclone-rated mounting, and complete utility net-metering filing.
+                </p>
+            </div>
+
+            <!-- 4 Main Pricing Cards -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Package 1 -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col">
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Home &amp; Micro-Shop</span>
+                    <h3 class="font-display font-bold text-xl text-solarNavy mt-1">Residential NEM Starter</h3>
+                    <p class="text-sm font-semibold text-solarEmerald mt-1">3 &ndash; 5 kW System</p>
+                    <div class="my-5 pb-5 border-b border-slate-100">
+                        <p class="font-display font-extrabold text-2xl text-solarNavy">Tk 2.40 &ndash; 4.00 <span class="text-sm font-semibold text-slate-500">Lakh</span></p>
+                        <p class="text-xs text-slate-500 mt-1">Tk 2,40,000 &ndash; 4,00,000</p>
+                    </div>
+                    <ul class="space-y-2.5 text-sm text-slate-600 flex-1 mb-6">
+                        <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-solarEmerald shrink-0 mt-0.5"></i>Tier-1 Monocrystalline Panels</li>
+                        <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-solarEmerald shrink-0 mt-0.5"></i>Single-Phase Grid-Tied Inverter</li>
+                        <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-solarEmerald shrink-0 mt-0.5"></i>Full Utility NEM Approval</li>
+                        <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-solarEmerald shrink-0 mt-0.5"></i>1-Year Free O&amp;M Included</li>
+                    </ul>
+                    <a href="#contact" class="w-full text-center py-2.5 px-4 rounded-xl border border-solarNavy text-solarNavy font-semibold text-sm hover:bg-solarNavy hover:text-white transition">Request Quote</a>
+                </div>
+
+                <!-- Package 2 -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col">
+                    <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Backup + Export Incentive</span>
+                    <h3 class="font-display font-bold text-xl text-solarNavy mt-1">Residential Hybrid NEM</h3>
+                    <p class="text-sm font-semibold text-solarEmerald mt-1">5 kW + 5.12 kWh LFP</p>
+                    <div class="my-5 pb-5 border-b border-slate-100">
+                        <p class="font-display font-extrabold text-2xl text-solarNavy">Tk 4.80 &ndash; 5.50 <span class="text-sm font-semibold text-slate-500">Lakh</span></p>
+                        <p class="text-xs text-slate-500 mt-1">Tk 4,80,000 &ndash; 5,50,000</p>
+                    </div>
+                    <ul class="space-y-2.5 text-sm text-slate-600 flex-1 mb-6">
+                        <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-solarEmerald shrink-0 mt-0.5"></i>5 kW Tier-1 Solar Array</li>
+                        <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-solarEmerald shrink-0 mt-0.5"></i>Hybrid Inverter + 5.12 kWh LiFePO4</li>
+                        <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-solarEmerald shrink-0 mt-0.5"></i>Seamless Outage Backup</li>
+                        <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-solarEmerald shrink-0 mt-0.5"></i>Eligible for Tk 10.50/kWh Export</li>
+                    </ul>
+                    <a href="#contact" class="w-full text-center py-2.5 px-4 rounded-xl border border-solarNavy text-solarNavy font-semibold text-sm hover:bg-solarNavy hover:text-white transition">Request Quote</a>
+                </div>
+
+                <!-- Package 3 (Highlighted Most Popular) -->
+                <div class="relative bg-solarNavy text-white rounded-2xl p-6 border-2 border-solarAmber shadow-xl flex flex-col">
+                    <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-solarAmber text-solarNavy text-xs font-extrabold uppercase tracking-wider px-3.5 py-1 rounded-full shadow">
+                        Most Popular
+                    </div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-300 mt-1">Clinics, Offices &amp; SMEs</span>
+                    <h3 class="font-display font-bold text-xl text-white mt-1">SME Commercial NEM</h3>
+                    <p class="text-sm font-semibold text-solarAmber mt-1">15 &ndash; 30 kW 3-Phase</p>
+                    <div class="my-5 pb-5 border-b border-white/15">
+                        <p class="font-display font-extrabold text-2xl text-white">Tk 11.0 &ndash; 21.5 <span class="text-sm font-semibold text-slate-300">Lakh</span></p>
+                        <p class="text-xs text-slate-300 mt-1">Tk 11,00,000 &ndash; 21,50,000</p>
+                    </div>
+                    <ul class="space-y-2.5 text-sm text-slate-200 flex-1 mb-6">
+                        <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-solarAmber shrink-0 mt-0.5"></i>3-Phase SREDA-Approved EPC</li>
+                        <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-solarAmber shrink-0 mt-0.5"></i>Full NESCO/DESCO/DPDC NEM Filing</li>
+                        <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-solarAmber shrink-0 mt-0.5"></i>Live AmarSolar IoT Dashboard</li>
+                        <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-solarAmber shrink-0 mt-0.5"></i>Bank Green-Finance Dossier Support</li>
+                    </ul>
+                    <a href="#contact" class="w-full text-center py-2.5 px-4 rounded-xl bg-solarAmber hover:bg-amber-400 text-solarNavy font-bold text-sm transition">Book Free SME Audit</a>
+                </div>
+
+                <!-- Package 4 -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col">
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Factories &amp; Campuses</span>
+                    <h3 class="font-display font-bold text-xl text-solarNavy mt-1">Industrial / Institutional</h3>
+                    <p class="text-sm font-semibold text-solarEmerald mt-1">50 &ndash; 100 kW Turnkey</p>
+                    <div class="my-5 pb-5 border-b border-slate-100">
+                        <p class="font-display font-extrabold text-2xl text-solarNavy">Tk 33.0 &ndash; 65.0 <span class="text-sm font-semibold text-slate-500">Lakh</span></p>
+                        <p class="text-xs text-slate-500 mt-1">Tk 33,00,000 &ndash; 65,00,000</p>
+                    </div>
+                    <ul class="space-y-2.5 text-sm text-slate-600 flex-1 mb-6">
+                        <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-solarEmerald shrink-0 mt-0.5"></i>Bankable PVsyst &amp; Structural Audit</li>
+                        <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-solarEmerald shrink-0 mt-0.5"></i>SCADA / Cloud IoT Telemetry</li>
+                        <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-solarEmerald shrink-0 mt-0.5"></i>Bangladesh Bank 5%&ndash;9% Loan File</li>
+                        <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-solarEmerald shrink-0 mt-0.5"></i>Dedicated 24-Hr SLA Engineering</li>
+                    </ul>
+                    <a href="#contact" class="w-full text-center py-2.5 px-4 rounded-xl border border-solarNavy text-solarNavy font-semibold text-sm hover:bg-solarNavy hover:text-white transition">Request Proposal</a>
+                </div>
+            </div>
+
+            <!-- Add-on Services Strip -->
+            <div class="grid md:grid-cols-2 gap-5 mt-8">
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="flex items-start gap-3.5">
+                        <div class="w-11 h-11 rounded-xl bg-emerald-50 text-solarEmerald flex items-center justify-center shrink-0">
+                            <i data-lucide="wrench" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-display font-bold text-base text-solarNavy">AmarSolar Care AMC &amp; IoT Monitoring</h4>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Quarterly cleaning, thermal hotspot imaging, 24-hr SLA &amp; monthly NEM bill audits.</p>
+                        </div>
+                    </div>
+                    <div class="sm:text-right shrink-0 bg-slate-50 px-4 py-2.5 rounded-xl border border-slate-100">
+                        <p class="text-xs font-semibold text-slate-500">Commercial: <strong class="text-solarNavy">Tk 24k&ndash;48k/yr</strong></p>
+                        <p class="text-xs font-semibold text-slate-500 mt-0.5">Residential: <strong class="text-solarNavy">Tk 6k&ndash;10k/yr</strong></p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="flex items-start gap-3.5">
+                        <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+                            <i data-lucide="file-spreadsheet" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-display font-bold text-base text-solarNavy">NEM Consultancy &amp; Green-Finance File</h4>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Standalone roof audit, SLD certification, utility NEM paperwork, or BB green-refinance dossier.</p>
+                        </div>
+                    </div>
+                    <div class="sm:text-right shrink-0 bg-slate-50 px-4 py-2.5 rounded-xl border border-slate-100">
+                        <p class="text-xs text-slate-500 font-medium">Fixed Advisory Fee</p>
+                        <p class="font-display font-bold text-sm text-solarNavy">Tk 50,000 &ndash; 1,00,000</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Milestone Payment Banner -->
+            <div class="mt-6 bg-emerald-950 text-white rounded-2xl p-5 sm:p-6 flex flex-col md:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <i data-lucide="shield-check" class="w-6 h-6 text-solarAmber shrink-0"></i>
+                    <span class="font-display font-bold text-sm sm:text-base">Risk-Free Milestone Payment Terms:</span>
+                </div>
+                <div class="flex flex-wrap items-center justify-center gap-3 text-xs sm:text-sm">
+                    <span class="px-3 py-1.5 rounded-lg bg-white/10 font-semibold"><strong class="text-solarAmber">40%</strong> Advance upon Contract</span>
+                    <span class="text-emerald-400">&rarr;</span>
+                    <span class="px-3 py-1.5 rounded-lg bg-white/10 font-semibold"><strong class="text-solarAmber">40%</strong> upon Equipment Delivery</span>
+                    <span class="text-emerald-400">&rarr;</span>
+                    <span class="px-3 py-1.5 rounded-lg bg-white/10 font-semibold"><strong class="text-solarAmber">20%</strong> upon Net-Meter Commissioning</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. LIVE AMARSOLAR IOT TELEMETRY DASHBOARD PREVIEW ==================== -->
+    <section id="iot-monitor" class="py-16 md:py-24 bg-solarNavy text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+                <div class="max-w-2xl">
+                    <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-emerald-300 bg-emerald-500/15 border border-emerald-400/30 px-3 py-1 rounded-full mb-3">
+                        <span class="relative w-2 h-2 rounded-full bg-emerald-400 live-dot"></span>
+                        Live Cloud Telemetry Preview
+                    </span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white tracking-tight">
+                        AmarSolar IoT &amp; Net-Metering Monitor
+                    </h2>
+                    <p class="mt-2.5 text-slate-300 text-base">
+                        Every commercial rooftop includes real-time mobile &amp; web monitoring of solar yield, grid export credits, and automated fault alerts.
+                    </p>
+                </div>
+
+                <!-- Site Switcher Toggle -->
+                <div class="inline-flex bg-slate-900/80 p-1.5 rounded-xl border border-white/10 self-start">
+                    <button type="button" id="iot-site-dhaka" class="iot-tab-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-solarEmerald text-white shadow transition">
+                        25 kW SME Clinic (Dhaka &ndash; DESCO)
+                    </button>
+                    <button type="button" id="iot-site-rajshahi" class="iot-tab-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition">
+                        10 kW Demo Lab (Rajshahi &ndash; NESCO)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Dark Glass Dashboard Frame -->
+            <div class="bg-slate-950/70 border border-white/10 rounded-3xl p-5 sm:p-7 shadow-2xl backdrop-blur-md">
+                <!-- Top Telemetry Metrics -->
+                <div class="grid grid-cols-2 lg:grid-cols-5 gap-4 mb-6">
+                    <div class="bg-white/5 border border-white/10 rounded-2xl p-4">
+                        <p class="text-xs text-slate-400 flex items-center justify-between">
+                            Current Output
+                            <i data-lucide="sun" class="w-4 h-4 text-solarAmber"></i>
+                        </p>
+                        <p id="iot-current-kw" class="font-display font-extrabold text-2xl text-solarAmber mt-1.5">18.4 kW</p>
+                        <p class="text-[11px] text-emerald-400 mt-1">Irradiance: Optimal</p>
+                    </div>
+
+                    <div class="bg-white/5 border border-white/10 rounded-2xl p-4">
+                        <p class="text-xs text-slate-400 flex items-center justify-between">
+                            Today&rsquo;s Generation
+                            <i data-lucide="zap" class="w-4 h-4 text-emerald-400"></i>
+                        </p>
+                        <p id="iot-today-kwh" class="font-display font-extrabold text-2xl text-white mt-1.5">102.6 kWh</p>
+                        <p class="text-[11px] text-slate-400 mt-1">vs 98 kWh PVsyst target</p>
+                    </div>
+
+                    <div class="bg-white/5 border border-white/10 rounded-2xl p-4">
+                        <p class="text-xs text-slate-400 flex items-center justify-between">
+                            Grid Export Credit
+                            <i data-lucide="arrow-up-right" class="w-4 h-4 text-sky-400"></i>
+                        </p>
+                        <p id="iot-export-kwh" class="font-display font-extrabold text-2xl text-sky-400 mt-1.5">26.4 kWh</p>
+                        <p class="text-[11px] text-slate-400 mt-1">Net-Metered to Utility</p>
+                    </div>
+
+                    <div class="bg-white/5 border border-white/10 rounded-2xl p-4">
+                        <p class="text-xs text-slate-400 flex items-center justify-between">
+                            Monthly Est. Savings
+                            <i data-lucide="wallet" class="w-4 h-4 text-emerald-400"></i>
+                        </p>
+                        <p id="iot-monthly-bdt" class="font-display font-extrabold text-2xl text-emerald-400 mt-1.5">Tk 34,850</p>
+                        <p class="text-[11px] text-slate-400 mt-1">Current Billing Cycle</p>
+                    </div>
+
+                    <div class="col-span-2 lg:col-span-1 bg-white/5 border border-white/10 rounded-2xl p-4">
+                        <p class="text-xs text-slate-400 flex items-center justify-between">
+                            Inverter Uptime
+                            <i data-lucide="activity" class="w-4 h-4 text-emerald-400"></i>
+                        </p>
+                        <p id="iot-uptime" class="font-display font-extrabold text-2xl text-white mt-1.5">99.4%</p>
+                        <p class="text-[11px] text-emerald-400 mt-1">Zero Faults &bull; SLA OK</p>
+                    </div>
+                </div>
+
+                <!-- Chart & SREDA 3-Meter Architecture Status -->
+                <div class="grid lg:grid-cols-12 gap-6 items-stretch">
+                    <div class="lg:col-span-8 bg-white/5 border border-white/10 rounded-2xl p-5">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                            <div>
+                                <h3 class="font-display font-bold text-sm sm:text-base text-white">Intraday Solar Generation vs. Building Load (kW)</h3>
+                                <p id="iot-site-subtitle" class="text-xs text-slate-400">Site: 25 kW SME Clinic &bull; Utility: DESCO (3-Phase LT-E)</p>
+                            </div>
+                            <span class="text-xs text-emerald-300 bg-emerald-500/15 px-2.5 py-1 rounded-lg font-medium">Auto-Syncing</span>
+                        </div>
+                        <div class="relative h-64 w-full">
+                            <canvas id="iotChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- SREDA 3-Meter Status Panel -->
+                    <div class="lg:col-span-4 bg-white/5 border border-white/10 rounded-2xl p-5 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-display font-bold text-sm sm:text-base text-white mb-1">SREDA 2025 Three-Meter Status</h3>
+                            <p class="text-xs text-slate-400 mb-4">Real-time smart CT &amp; utility meter compliance check</p>
+
+                            <div class="space-y-3">
+                                <div class="bg-slate-900/80 border border-white/10 rounded-xl p-3.5 flex items-center justify-between">
+                                    <div>
+                                        <p class="text-xs font-bold text-white">M1 &ndash; Bi-Directional Net Meter</p>
+                                        <p class="text-[11px] text-slate-400">Grid Import / Surplus Export</p>
+                                    </div>
+                                    <span class="px-2.5 py-1 rounded-md bg-emerald-500/20 text-emerald-300 text-[11px] font-bold">SEALED</span>
+                                </div>
+
+                                <div class="bg-slate-900/80 border border-white/10 rounded-xl p-3.5 flex items-center justify-between">
+                                    <div>
+                                        <p class="text-xs font-bold text-white">M2 &ndash; Self-Consumption Meter</p>
+                                        <p class="text-[11px] text-slate-400">Daytime Building Load Track</p>
+                                    </div>
+                                    <span class="px-2.5 py-1 rounded-md bg-sky-500/20 text-sky-300 text-[11px] font-bold">ONLINE</span>
+                                </div>
+
+                                <div class="bg-slate-900/80 border border-white/10 rounded-xl p-3.5 flex items-center justify-between">
+                                    <div>
+                                        <p class="text-xs font-bold text-white">M3 &ndash; Renewable Energy Meter</p>
+                                        <p class="text-[11px] text-slate-400">Total Rooftop PV Output</p>
+                                    </div>
+                                    <span class="px-2.5 py-1 rounded-md bg-emerald-500/20 text-emerald-300 text-[11px] font-bold">ACTIVE</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-slate-300">
+                            <span>Anti-Islanding Protection:</span>
+                            <span class="font-bold text-emerald-400">&lt; 2.0 sec (IEC Certified)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 7. ENGINEERING STANDARDS & 45-DAY TURNKEY PROCESS ==================== -->
+    <section id="process" class="py-16 md:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center mb-14">
+                <span class="inline-block text-xs font-bold uppercase tracking-widest text-solarEmerald bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full mb-3">Zero-Hassle Execution</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-solarNavy tracking-tight">
+                    Our 6-Stage, 45-Day Turnkey Delivery Process
+                </h2>
+                <p class="mt-3 text-slate-600 text-base sm:text-lg">
+                    We run utility net-metering paperwork in parallel with hardware procurement and rooftop installation so your system goes live in 45 calendar days.
+                </p>
+            </div>
+
+            <!-- 6-Stage Timeline Grid -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-14">
+                <div class="relative bg-slate-50 rounded-2xl p-6 border border-slate-200/80">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="w-9 h-9 rounded-xl bg-solarNavy text-white font-display font-bold text-sm flex items-center justify-center">01</span>
+                        <span class="text-xs font-bold text-solarEmerald bg-emerald-100 px-2.5 py-1 rounded-full">Days 1&ndash;3</span>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-solarNavy mb-1.5">Roof Audit &amp; Bill Analysis</h3>
+                    <p class="text-sm text-slate-600">Free engineering site survey, shading assessment, structural check, and 12-month electricity bill tariff analysis.</p>
+                </div>
+
+                <div class="relative bg-slate-50 rounded-2xl p-6 border border-slate-200/80">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="w-9 h-9 rounded-xl bg-solarNavy text-white font-display font-bold text-sm flex items-center justify-center">02</span>
+                        <span class="text-xs font-bold text-amber-700 bg-amber-100 px-2.5 py-1 rounded-full">Days 4&ndash;7</span>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-solarNavy mb-1.5">PVsyst ROI &amp; 40% Advance</h3>
+                    <p class="text-sm text-slate-600">Bankable PVsyst yield simulation, exact payback proposal, single-line diagram (SLD), and contract signing.</p>
+                </div>
+
+                <div class="relative bg-slate-50 rounded-2xl p-6 border border-slate-200/80">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="w-9 h-9 rounded-xl bg-solarNavy text-white font-display font-bold text-sm flex items-center justify-center">03</span>
+                        <span class="text-xs font-bold text-blue-700 bg-blue-100 px-2.5 py-1 rounded-full">Days 8&ndash;20</span>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-solarNavy mb-1.5">Utility NEM Filing &amp; SLD</h3>
+                    <p class="text-sm text-slate-600">Dedicated liaison officer submits SREDA-compliant net-metering dossier to NESCO, DESCO, DPDC, BPDB, or BREB.</p>
+                </div>
+
+                <div class="relative bg-slate-50 rounded-2xl p-6 border border-slate-200/80">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="w-9 h-9 rounded-xl bg-solarNavy text-white font-display font-bold text-sm flex items-center justify-center">04</span>
+                        <span class="text-xs font-bold text-solarEmerald bg-emerald-100 px-2.5 py-1 rounded-full">Days 15&ndash;30</span>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-solarNavy mb-1.5">Cyclone-Rated Mounting &amp; PV</h3>
+                    <p class="text-sm text-slate-600">Non-penetrating waterproof rails (160 km/h wind rated), Tier-1 panels, DC/AC SPDs, earthing, and inverter wiring.</p>
+                </div>
+
+                <div class="relative bg-slate-50 rounded-2xl p-6 border border-slate-200/80">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="w-9 h-9 rounded-xl bg-solarNavy text-white font-display font-bold text-sm flex items-center justify-center">05</span>
+                        <span class="text-xs font-bold text-purple-700 bg-purple-100 px-2.5 py-1 rounded-full">Days 31&ndash;45</span>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-solarNavy mb-1.5">Net Meter Test &amp; Grid Sync</h3>
+                    <p class="text-sm text-slate-600">Utility inspection, bi-directional net-meter sealing (M1/M3), anti-islanding safety test, and live grid synchronization.</p>
+                </div>
+
+                <div class="relative bg-emerald-50 rounded-2xl p-6 border border-emerald-200">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="w-9 h-9 rounded-xl bg-solarEmerald text-white font-display font-bold text-sm flex items-center justify-center">06</span>
+                        <span class="text-xs font-bold text-emerald-800 bg-white px-2.5 py-1 rounded-full">Ongoing 25 Yrs</span>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-solarNavy mb-1.5">IoT Onboarding &amp; Annual AMC</h3>
+                    <p class="text-sm text-slate-700">Live mobile app handover, automated monthly savings reports, thermal imaging checks, and 24-hr SLA support.</p>
+                </div>
+            </div>
+
+            <!-- Engineering Trust Badges -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div class="flex items-start gap-3.5 p-5 rounded-2xl border border-slate-200 bg-white">
+                    <i data-lucide="cpu" class="w-6 h-6 text-solarEmerald shrink-0 mt-0.5"></i>
+                    <div>
+                        <h4 class="font-display font-bold text-sm text-solarNavy">Tier-1 N-Type TOPCon</h4>
+                        <p class="text-xs text-slate-600 mt-1">580&ndash;620 Wp BDS IEC 61215/61730 certified modules with 25-year linear output warranty.</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-3.5 p-5 rounded-2xl border border-slate-200 bg-white">
+                    <i data-lucide="shield-alert" class="w-6 h-6 text-solarAmber shrink-0 mt-0.5"></i>
+                    <div>
+                        <h4 class="font-display font-bold text-sm text-solarNavy">SREDA-Approved Inverters</h4>
+                        <p class="text-xs text-slate-600 mt-1">Huawei, Sungrow, Growatt &amp; SMA inverters with &lt;2s anti-islanding grid safety.</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-3.5 p-5 rounded-2xl border border-slate-200 bg-white">
+                    <i data-lucide="umbrella" class="w-6 h-6 text-blue-600 shrink-0 mt-0.5"></i>
+                    <div>
+                        <h4 class="font-display font-bold text-sm text-solarNavy">Waterproof Mounting</h4>
+                        <p class="text-xs text-slate-600 mt-1">Non-penetrating ballasted or chemically sealed mounts backed by a 2-year workmanship guarantee.</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-3.5 p-5 rounded-2xl border border-slate-200 bg-white">
+                    <i data-lucide="headphones" class="w-6 h-6 text-solarEmerald shrink-0 mt-0.5"></i>
+                    <div>
+                        <h4 class="font-display font-bold text-sm text-solarNavy">24-Hr SLA Fault Response</h4>
+                        <p class="text-xs text-slate-600 mt-1">Dedicated local engineering crews in Rajshahi &amp; Dhaka with swap-out loaner inverters.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 8. GREEN FINANCE CONCIERGE SECTION ==================== -->
+    <section id="green-finance" class="py-16 md:py-24 bg-gradient-to-br from-emerald-950 via-solarNavy to-slate-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-7 space-y-5">
+                    <span class="inline-block text-xs font-bold uppercase tracking-widest text-solarAmber bg-amber-500/15 border border-amber-400/30 px-3 py-1 rounded-full">
+                        Bangladesh Bank Green Refinance Concierge
+                    </span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white tracking-tight">
+                        Finance Your Rooftop Solar at <span class="text-emerald-400">5%&ndash;9% Interest</span> &mdash; Pay From Your Electricity Savings
+                    </h2>
+                    <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+                        SMEs often miss out on Bangladesh Bank&rsquo;s low-cost Green Transformation &amp; Sustainable Refinance windows due to technical paperwork. AmarSolar prepares complete, bank-ready <strong class="text-white">PVsyst techno-economic feasibility dossiers</strong> and connects you with partner scheduled banks and NBFIs.
+                    </p>
+
+                    <div class="grid sm:grid-cols-3 gap-4 pt-2">
+                        <div class="bg-white/5 border border-white/10 rounded-xl p-4">
+                            <p class="font-display font-extrabold text-2xl text-emerald-400">5%&ndash;9%</p>
+                            <p class="text-xs text-slate-300 mt-1">Preferential Green Refinance Rate</p>
+                        </div>
+                        <div class="bg-white/5 border border-white/10 rounded-xl p-4">
+                            <p class="font-display font-extrabold text-2xl text-solarAmber">Up to 10 Yrs</p>
+                            <p class="text-xs text-slate-300 mt-1">Flexible Repayment Tenor</p>
+                        </div>
+                        <div class="bg-white/5 border border-white/10 rounded-xl p-4">
+                            <p class="font-display font-extrabold text-2xl text-white">Cash-Flow +</p>
+                            <p class="text-xs text-slate-300 mt-1">Bill Savings Offset EMIs</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5">
+                    <div class="bg-white text-slate-800 rounded-2xl p-6 sm:p-7 shadow-2xl">
+                        <h3 class="font-display font-bold text-lg text-solarNavy mb-4 flex items-center gap-2">
+                            <i data-lucide="landmark" class="w-5 h-5 text-solarEmerald"></i>
+                            What AmarSolar Prepares for Your Bank
+                        </h3>
+                        <ul class="space-y-3 text-sm text-slate-600 mb-6">
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check" class="w-4 h-4 text-solarEmerald shrink-0 mt-1"></i>
+                                <span>Verified PVsyst 25-year energy yield &amp; shading report</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check" class="w-4 h-4 text-solarEmerald shrink-0 mt-1"></i>
+                                <span>Tariff-matched cash flow, DSCR &amp; ROI sensitivity model</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check" class="w-4 h-4 text-solarEmerald shrink-0 mt-1"></i>
+                                <span>SREDA Approved Product List &amp; Tier-1 warranty certificates</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check" class="w-4 h-4 text-solarEmerald shrink-0 mt-1"></i>
+                                <span>CO&#8322; abatement &amp; ESG compliance summary for green credit</span>
+                            </li>
+                        </ul>
+                        <a href="#contact" class="w-full inline-flex items-center justify-center gap-2 bg-solarEmerald hover:bg-emerald-700 text-white font-semibold text-sm py-3 px-5 rounded-xl transition">
+                            Request Green-Finance Consultation
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 9. FREE ROOF AUDIT & CONTACT SECTION ==================== -->
+    <section id="contact" class="py-16 md:py-24 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-10 items-start">
+                <!-- Left Column: Offices & Support -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div>
+                        <span class="inline-block text-xs font-bold uppercase tracking-widest text-solarEmerald bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full mb-3">Get In Touch</span>
+                        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-solarNavy tracking-tight">
+                            Book Your Free Engineering Roof Audit
+                        </h2>
+                        <p class="mt-3 text-slate-600 text-base">
+                            Our graduate EEE solar engineers will visit your roof, review your electricity bills, and deliver a transparent PVsyst ROI report within 72 hours&mdash;at zero cost.
+                        </p>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="bg-white rounded-2xl p-5 border border-slate-200 flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-solarNavy text-solarAmber flex items-center justify-center shrink-0">
+                                <i data-lucide="map-pin" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-display font-bold text-sm text-solarNavy">Rajshahi Engineering HQ &amp; 10 kW Live Demo Lab</h3>
+                                <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Talaimari / RUET Engineering Corridor, Rajshahi-6204, Bangladesh (NESCO Zone)</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-5 border border-slate-200 flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-50 text-solarEmerald flex items-center justify-center shrink-0">
+                                <i data-lucide="building" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-display font-bold text-sm text-solarNavy">Dhaka Sales &amp; Utility Liaison Desk</h3>
+                                <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Uttara / Gazipur Commercial Hub, Dhaka, Bangladesh (DESCO, DPDC &amp; BREB Zone)</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-5 border border-slate-200 flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+                                <i data-lucide="phone-call" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-display font-bold text-sm text-solarNavy">7-Day Support Hotline &amp; WhatsApp Business</h3>
+                                <p class="text-xs sm:text-sm text-slate-600 mt-0.5">8:00 AM &ndash; 10:00 PM Daily &bull; <strong class="text-solarNavy">+880 1700-000000</strong></p>
+                                <p class="text-xs text-slate-500 mt-0.5">Email: <span class="font-medium text-solarEmerald">info@amarsolar.com.bd</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Interactive Audit Booking Form -->
+                <div class="lg:col-span-7">
+                    <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+                        <form id="audit-form" class="space-y-4">
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="audit-name" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Full Name *</label>
+                                    <input id="audit-name" type="text" required placeholder="e.g., Md. Rafiqul Islam" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-solarEmerald focus:border-solarEmerald" />
+                                </div>
+                                <div>
+                                    <label for="audit-org" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Company / Building Name</label>
+                                    <input id="audit-org" type="text" placeholder="e.g., Padma Diagnostic / Home" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-solarEmerald focus:border-solarEmerald" />
+                                </div>
+                            </div>
+
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="audit-phone" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Phone / WhatsApp *</label>
+                                    <input id="audit-phone" type="tel" required placeholder="+880 1XXX-XXXXXX" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-solarEmerald focus:border-solarEmerald" />
+                                </div>
+                                <div>
+                                    <label for="audit-city" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">City / District *</label>
+                                    <input id="audit-city" type="text" required placeholder="e.g., Rajshahi / Dhaka / Bogura" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-solarEmerald focus:border-solarEmerald" />
+                                </div>
+                            </div>
+
+                            <div class="grid sm:grid-cols-3 gap-4">
+                                <div>
+                                    <label for="audit-utility" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Utility Provider *</label>
+                                    <select id="audit-utility" required class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-solarEmerald focus:border-solarEmerald">
+                                        <option value="NESCO">NESCO</option>
+                                        <option value="DESCO">DESCO</option>
+                                        <option value="DPDC">DPDC</option>
+                                        <option value="BPDB">BPDB</option>
+                                        <option value="BREB">BREB (Palli Bidyut)</option>
+                                        <option value="WZPDCL">WZPDCL</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="audit-bill" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Avg. Monthly Bill (BDT) *</label>
+                                    <input id="audit-bill" type="number" min="2000" required placeholder="e.g., 45000" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-solarEmerald focus:border-solarEmerald" />
+                                </div>
+                                <div>
+                                    <label for="audit-roof" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Roof Area (sq ft) *</label>
+                                    <input id="audit-roof" type="number" min="300" required placeholder="e.g., 2500" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-solarEmerald focus:border-solarEmerald" />
+                                </div>
+                            </div>
+
+                            <button type="submit" class="w-full bg-solarNavy hover:bg-solarNavyLight text-white font-bold text-sm sm:text-base py-3.5 px-6 rounded-xl shadow-md transition flex items-center justify-center gap-2 mt-2">
+                                <i data-lucide="send" class="w-4 h-4 text-solarAmber"></i>
+                                Schedule Free Engineering Roof Audit
+                            </button>
+                            <p class="text-[11px] text-slate-500 text-center">No obligation. Includes free shading check &amp; SREDA net-metering eligibility review.</p>
+                        </form>
+
+                        <!-- Interactive Confirmation Message Box (Hidden by Default) -->
+                        <div id="audit-confirmation" class="hidden text-center py-6 space-y-4">
+                            <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-solarEmerald flex items-center justify-center mx-auto">
+                                <i data-lucide="check-circle-2" class="w-8 h-8"></i>
+                            </div>
+                            <h3 class="font-display font-extrabold text-2xl text-solarNavy">Roof Audit Request Received!</h3>
+                            <p id="confirm-summary" class="text-sm text-slate-600 max-w-md mx-auto leading-relaxed"></p>
+                            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 max-w-md mx-auto">
+                                <p class="text-xs uppercase tracking-wider font-bold text-slate-500">Preliminary Recommended Capacity</p>
+                                <p id="confirm-kw" class="font-display font-extrabold text-2xl text-solarEmerald mt-1">25 kWp Net-Metered System</p>
+                                <p class="text-xs text-slate-500 mt-1">Our EEE engineer will confirm your site visit via phone/WhatsApp within 4 business hours.</p>
+                            </div>
+                            <button type="button" id="reset-audit-btn" class="inline-flex items-center gap-1.5 text-sm font-semibold text-solarNavy hover:text-solarEmerald transition">
+                                <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                                Submit Another Roof Inquiry
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 10. PROFESSIONAL FOOTER ==================== -->
+    <footer class="bg-solarNavy text-slate-300 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid md:grid-cols-12 gap-8 pb-10 border-b border-white/10">
+                <!-- Brand Summary -->
+                <div class="md:col-span-5 space-y-3">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center">
+                            <svg class="w-5 h-5 text-solarAmber" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="12" cy="8" r="3.5" fill="#F59E0B" stroke="#F59E0B" />
+                                <path d="M3 16l2.5-4h13l2.5 4H3z" stroke="#10B981" fill="#10B981" fill-opacity="0.2" />
+                                <path d="M5 20h14" stroke="#10B981" />
+                            </svg>
+                        </div>
+                        <span class="font-display font-extrabold text-xl text-white">Amar<span class="text-emerald-400">Solar</span></span>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed max-w-sm">
+                        Engineering-led turnkey rooftop solar &amp; SREDA 2025 bi-directional net-metering enterprise serving SMEs, clinics, institutions, and urban homes across Bangladesh.
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="md:col-span-3">
+                    <h4 class="font-display font-bold text-sm text-white uppercase tracking-wider mb-3">Quick Links</h4>
+                    <ul class="space-y-2 text-sm text-slate-400">
+                        <li><a href="#why-now" class="hover:text-white transition">2025&ndash;26 Policy Catalysts</a></li>
+                        <li><a href="#roi-calculator" class="hover:text-white transition">Net-Metering ROI Calculator</a></li>
+                        <li><a href="#pricing" class="hover:text-white transition">Packages &amp; Pricing</a></li>
+                        <li><a href="#iot-monitor" class="hover:text-white transition">IoT Telemetry Dashboard</a></li>
+                        <li><a href="#green-finance" class="hover:text-white transition">Green Finance Concierge</a></li>
+                    </ul>
+                </div>
+
+                <!-- Utility Coverage -->
+                <div class="md:col-span-4">
+                    <h4 class="font-display font-bold text-sm text-white uppercase tracking-wider mb-3">Utility Net-Metering Coverage</h4>
+                    <div class="flex flex-wrap gap-2 text-xs">
+                        <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10">NESCO (Rajshahi/Rangpur)</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10">DESCO (Dhaka North)</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10">DPDC (Dhaka South)</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10">BPDB</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10">BREB (Palli Bidyut)</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10">WZPDCL (Khulna)</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+                <p>&copy; 2026 AmarSolar. All rights reserved. Built for Bangladesh&rsquo;s Clean Energy Future.</p>
+                <p>SREDA Net Metering Guidelines 2025 &bull; BDS IEC 61215 / 61730 Compliant</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== INTERACTIVE JAVASCRIPT ==================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialize Lucide Icons safely
+            if (window.lucide) {
+                lucide.createIcons();
+            }
+
+            /* ----------------------------------------------------------------
+               1. MOBILE MENU TOGGLE
+            ---------------------------------------------------------------- */
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const iconOpen = document.getElementById('menu-icon-open');
+            const iconClose = document.getElementById('menu-icon-close');
+
+            const toggleMobileMenu = (forceClose = false) => {
+                const isHidden = mobileMenu.classList.contains('hidden');
+                if (forceClose || !isHidden) {
+                    mobileMenu.classList.add('hidden');
+                    iconOpen.classList.remove('hidden');
+                    iconClose.classList.add('hidden');
+                } else {
+                    mobileMenu.classList.remove('hidden');
+                    iconOpen.classList.add('hidden');
+                    iconClose.classList.remove('hidden');
+                }
+            };
+
+            mobileMenuBtn.addEventListener('click', () => toggleMobileMenu());
+            document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                link.addEventListener('click', () => toggleMobileMenu(true));
+            });
+
+            /* ----------------------------------------------------------------
+               2. BANGLADESH NET-METERING ROI CALCULATOR + CHART.JS
+            ---------------------------------------------------------------- */
+            const segmentConfig = {
+                commercial:    { tariff: 14.50, costPerKw: 72000, isResidential: false },
+                sme:           { tariff: 13.50, costPerKw: 72000, isResidential: false },
+                institutional: { tariff: 14.00, costPerKw: 72000, isResidential: false },
+                residential:   { tariff: 13.50, costPerKw: 80000, isResidential: true }
+            };
+
+            const calcSegment = document.getElementById('calc-segment');
+            const calcSize = document.getElementById('calc-size');
+            const calcSizeDisplay = document.getElementById('calc-size-display');
+            const calcRoofArea = document.getElementById('calc-roof-area');
+            const calcAmcDisplay = document.getElementById('calc-amc-display');
+            const btnModeGrid = document.getElementById('mode-grid');
+            const btnModeHybrid = document.getElementById('mode-hybrid');
+
+            const outInvestment = document.getElementById('out-investment');
+            const outGeneration = document.getElementById('out-generation');
+            const outSavings = document.getElementById('out-savings');
+            const outPayback = document.getElementById('out-payback');
+            const out20yr = document.getElementById('out-20yr');
+            const outCo2 = document.getElementById('out-co2');
+
+            let isHybridMode = false;
+            let roiChart = null;
+
+            // Format number in South Asian / BDT style (e.g., 18,00,000)
+            function formatBDT(num) {
+                const rounded = Math.round(num);
+                return 'Tk ' + rounded.toLocaleString('en-IN');
+            }
+
+            function initRoiChart() {
+                const ctx = document.getElementById('roiChart').getContext('2d');
+                roiChart = new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Yr 0', 'Yr 1', 'Yr 2', 'Yr 3', 'Yr 4', 'Yr 5', 'Yr 6', 'Yr 7', 'Yr 8', 'Yr 9', 'Yr 10'],
+                        datasets: [{
+                            label: 'Cumulative Net Cash Flow (BDT Lakh)',
+                            data: [],
+                            backgroundColor: [],
+                            borderRadius: 6,
+                            borderSkipped: false
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: {
+                                callbacks: {
+                                    label: (ctx) => `Cumulative: Tk ${ctx.parsed.y.toFixed(2)} Lakh`
+                                }
+                            }
+                        },
+                        scales: {
+                            y: {
+                                grid: { color: '#f1f5f9' },
+                                ticks: {
+                                    font: { family: 'Inter', size: 11 },
+                                    callback: (val) => `${val}L`
+                                }
+                            },
+                            x: {
+                                grid: { display: false },
+                                ticks: { font: { family: 'Inter', size: 11 } }
+                            }
+                        }
+                    }
+                });
+            }
+
+            function updateCalculator() {
+                const seg = segmentConfig[calcSegment.value];
+                const kw = parseInt(calcSize.value, 10);
+                const exportRate = isHybridMode ? 10.50 : 6.45;
+                const costMultiplier = isHybridMode ? 1.25 : 1.0;
+
+                // Exact business-plan unit economics
+                const turnkeyInvestment = kw * seg.costPerKw * costMultiplier;
+                const annualYield = kw * 1350; // 1,350 kWh/kWp/yr
+                const selfConsumedSavings = annualYield * 0.75 * seg.tariff;
+                const exportCredit = annualYield * 0.25 * exportRate;
+                const grossAnnualSavings = selfConsumedSavings + exportCredit;
+
+                // Scaled AMC (25 kW commercial = Tk 30,000/yr; residential = Tk 6,000-10,000/yr)
+                const amcFee = seg.isResidential
+                    ? Math.min(Math.max(kw * 1200, 6000), 10000)
+                    : Math.min(Math.max(kw * 1200, 24000), 48000);
+
+                const netAnnualSavings = Math.max(grossAnnualSavings - amcFee, 1);
+                const paybackYears = turnkeyInvestment / netAnnualSavings;
+                const twentyYrNetSavings = (netAnnualSavings * 20) - turnkeyInvestment;
+                const annualCo2Tonnes = (annualYield / 1000) * 0.62;
+
+                // Update DOM outputs
+                calcSizeDisplay.textContent = `${kw} kW`;
+                calcRoofArea.textContent = `${(kw * 100).toLocaleString('en-IN')} sq ft`;
+                calcAmcDisplay.textContent = `${formatBDT(amcFee)} / yr`;
+
+                outInvestment.textContent = formatBDT(turnkeyInvestment);
+                outGeneration.textContent = `${annualYield.toLocaleString('en-IN')} kWh`;
+                outSavings.textContent = formatBDT(netAnnualSavings);
+                outPayback.textContent = `${paybackYears.toFixed(2)} Years`;
+                out20yr.textContent = `Tk ${(twentyYrNetSavings / 100000).toFixed(2)} Lakh`;
+                outCo2.textContent = `${annualCo2Tonnes.toFixed(2)} Tonnes`;
+
+                // Update 10-year cumulative cash flow chart (in BDT Lakh)
+                const cashFlows = [];
+                const barColors = [];
+                for (let yr = 0; yr <= 10; yr++) {
+                    const cumLakh = ((netAnnualSavings * yr) - turnkeyInvestment) / 100000;
+                    cashFlows.push(Number(cumLakh.toFixed(2)));
+                    barColors.push(cumLakh < 0 ? '#0B2545' : '#059669');
+                }
+
+                if (roiChart) {
+                    roiChart.data.datasets[0].data = cashFlows;
+                    roiChart.data.datasets[0].backgroundColor = barColors;
+                    roiChart.update();
+                }
+            }
+
+            // Mode button toggles
+            const setHybridMode = (hybrid) => {
+                isHybridMode = hybrid;
+                if (hybrid) {
+                    btnModeHybrid.classList.add('border-solarAmber', 'bg-amber-50/70');
+                    btnModeHybrid.classList.remove('border-slate-200', 'bg-white');
+                    btnModeGrid.classList.remove('border-solarEmerald', 'bg-emerald-50/60');
+                    btnModeGrid.classList.add('border-slate-200', 'bg-white');
+                } else {
+                    btnModeGrid.classList.add('border-solarEmerald', 'bg-emerald-50/60');
+                    btnModeGrid.classList.remove('border-slate-200', 'bg-white');
+                    btnModeHybrid.classList.remove('border-solarAmber', 'bg-amber-50/70');
+                    btnModeHybrid.classList.add('border-slate-200', 'bg-white');
+                }
+                updateCalculator();
+            };
+
+            btnModeGrid.addEventListener('click', () => setHybridMode(false));
+            btnModeHybrid.addEventListener('click', () => setHybridMode(true));
+            calcSegment.addEventListener('change', updateCalculator);
+            calcSize.addEventListener('input', updateCalculator);
+
+            initRoiChart();
+            updateCalculator();
+
+            /* ----------------------------------------------------------------
+               3. LIVE IOT TELEMETRY & NET-METERING DASHBOARD MOCKUP
+            ---------------------------------------------------------------- */
+            const iotSites = {
+                dhaka: {
+                    subtitle: 'Site: 25 kW SME Clinic • Utility: DESCO (3-Phase LT-E)',
+                    baseKw: 18.4,
+                    todayKwh: 102.6,
+                    exportKwh: 26.4,
+                    monthlyBdt: 'Tk 34,850',
+                    uptime: '99.4%',
+                    solarCurve: [0.5, 4.2, 11.8, 18.5, 22.1, 21.4, 17.8, 12.2, 5.1, 0.4, 0, 0],
+                    loadCurve:  [6.5, 9.0, 14.5, 16.0, 17.2, 16.8, 15.5, 14.0, 12.5, 10.2, 8.5, 7.0]
+                },
+                rajshahi: {
+                    subtitle: 'Site: 10 kW Demo & Training Lab • Utility: NESCO (Rajshahi)',
+                    baseKw: 7.6,
+                    todayKwh: 43.2,
+                    exportKwh: 14.8,
+                    monthlyBdt: 'Tk 14,220',
+                    uptime: '99.8%',
+                    solarCurve: [0.2, 1.9, 5.1, 7.8, 9.1, 8.8, 7.3, 4.9, 2.0, 0.1, 0, 0],
+                    loadCurve:  [2.0, 3.2, 4.8, 5.5, 6.0, 5.8, 5.2, 4.5, 3.8, 3.0, 2.4, 2.0]
+                }
+            };
+
+            let currentIotSite = 'dhaka';
+            let iotChart = null;
+
+            const elIotKw = document.getElementById('iot-current-kw');
+            const elIotToday = document.getElementById('iot-today-kwh');
+            const elIotExport = document.getElementById('iot-export-kwh');
+            const elIotMonthly = document.getElementById('iot-monthly-bdt');
+            const elIotUptime = document.getElementById('iot-uptime');
+            const elIotSubtitle = document.getElementById('iot-site-subtitle');
+            const btnSiteDhaka = document.getElementById('iot-site-dhaka');
+            const btnSiteRajshahi = document.getElementById('iot-site-rajshahi');
+
+            function initIotChart() {
+                const ctx = document.getElementById('iotChart').getContext('2d');
+                const site = iotSites[currentIotSite];
+                iotChart = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: ['6 AM', '7 AM', '9 AM', '11 AM', '12 PM', '1 PM', '2 PM', '4 PM', '5 PM', '6 PM', '7 PM', '8 PM'],
+                        datasets: [
+                            {
+                                label: 'Solar Generation (kW)',
+                                data: site.solarCurve,
+                                borderColor: '#F59E0B',
+                                backgroundColor: 'rgba(245, 158, 11, 0.18)',
+                                fill: true,
+                                tension: 0.4,
+                                borderWidth: 2.5,
+                                pointRadius: 2.5
+                            },
+                            {
+                                label: 'Building Load (kW)',
+                                data: site.loadCurve,
+                                borderColor: '#10B981',
+                                backgroundColor: 'rgba(16, 185, 129, 0.08)',
+                                fill: true,
+                                tension: 0.35,
+                                borderWidth: 2,
+                                borderDash: [5, 4],
+                                pointRadius: 2
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                position: 'top',
+                                align: 'end',
+                                labels: { color: '#cbd5e1', font: { family: 'Inter', size: 11 }, usePointStyle: true }
+                            }
+                        },
+                        scales: {
+                            y: {
+                                grid: { color: 'rgba(255,255,255,0.08)' },
+                                ticks: { color: '#94a3b8', font: { size: 11 }, callback: (v) => `${v} kW` }
+                            },
+                            x: {
+                                grid: { display: false },
+                                ticks: { color: '#94a3b8', font: { size: 11 } }
+                            }
+                        }
+                    }
+                });
+            }
+
+            function renderIotSite(siteKey) {
+                currentIotSite = siteKey;
+                const site = iotSites[siteKey];
+
+                elIotSubtitle.textContent = site.subtitle;
+                elIotKw.textContent = `${site.baseKw.toFixed(1)} kW`;
+                elIotToday.textContent = `${site.todayKwh.toFixed(1)} kWh`;
+                elIotExport.textContent = `${site.exportKwh.toFixed(1)} kWh`;
+                elIotMonthly.textContent = site.monthlyBdt;
+                elIotUptime.textContent = site.uptime;
+
+                if (siteKey === 'dhaka') {
+                    btnSiteDhaka.className = 'iot-tab-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-solarEmerald text-white shadow transition';
+                    btnSiteRajshahi.className = 'iot-tab-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition';
+                } else {
+                    btnSiteRajshahi.className = 'iot-tab-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-solarEmerald text-white shadow transition';
+                    btnSiteDhaka.className = 'iot-tab-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition';
+                }
+
+                if (iotChart) {
+                    iotChart.data.datasets[0].data = site.solarCurve;
+                    iotChart.data.datasets[1].data = site.loadCurve;
+                    iotChart.update();
+                }
+            }
+
+            btnSiteDhaka.addEventListener('click', () => renderIotSite('dhaka'));
+            btnSiteRajshahi.addEventListener('click', () => renderIotSite('rajshahi'));
+            initIotChart();
+
+            // Subtle live telemetry fluctuation every 3.5 seconds
+            setInterval(() => {
+                const site = iotSites[currentIotSite];
+                const jitter = (Math.random() - 0.5) * 0.6;
+                const liveKw = Math.max(0.5, site.baseKw + jitter);
+                elIotKw.textContent = `${liveKw.toFixed(1)} kW`;
+            }, 3500);
+
+            /* ----------------------------------------------------------------
+               4. FREE ROOF AUDIT FORM SUBMISSION & INSTANT SIZING ESTIMATE
+            ---------------------------------------------------------------- */
+            const auditForm = document.getElementById('audit-form');
+            const auditConfirmation = document.getElementById('audit-confirmation');
+            const confirmSummary = document.getElementById('confirm-summary');
+            const confirmKw = document.getElementById('confirm-kw');
+            const resetAuditBtn = document.getElementById('reset-audit-btn');
+
+            auditForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                const name = document.getElementById('audit-name').value.trim();
+                const city = document.getElementById('audit-city').value.trim();
+                const utility = document.getElementById('audit-utility').value;
+                const bill = parseFloat(document.getElementById('audit-bill').value) || 20000;
+                const roofArea = parseFloat(document.getElementById('audit-roof').value) || 1000;
+
+                // Estimate optimal kW: constrained by both monthly bill (~1,450 BDT/kW/mo) and roof space (~100 sq ft/kW)
+                const kwByBill = Math.round(bill / 1450);
+                const kwByRoof = Math.floor(roofArea / 100);
+                const recommendedKw = Math.max(3, Math.min(kwByBill, kwByRoof, 100));
+
+                confirmSummary.innerHTML = `Thank you, <strong class="text-solarNavy">${name}</strong>. We have logged your free rooftop engineering audit for <strong class="text-solarNavy">${city} (${utility})</strong>.`;
+                confirmKw.textContent = `${recommendedKw} kWp Net-Metered System`;
+
+                auditForm.classList.add('hidden');
+                auditConfirmation.classList.remove('hidden');
+            });
+
+            resetAuditBtn.addEventListener('click', () => {
+                auditForm.reset();
+                auditConfirmation.classList.add('hidden');
+                auditForm.classList.remove('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
